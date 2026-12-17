@@ -16,7 +16,7 @@ Un'applicazione scritta in **C#** che utilizza **Selenium WebDriver** per automa
 ## Prerequisiti
 
 * [.NET 8.0 SDK](https://dotnet.microsoft.com/download) (o versione successiva)
-* [Google Chrome](https://www.google.com/chrome/) o [Microsoft Edge](https://www.microsoft.com/edge) installati
+* [Google Chrome](https://www.google.com/chrome/) installato
 * Driver WebDriver compatibile (gestito automaticamente da Selenium Manager nelle versioni recenti)
 
 ---
