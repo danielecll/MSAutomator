@@ -1,67 +1,83 @@
-# Microsoft Rewards Automator (C# & Selenium)
+# Microsoft Rewards Automator | MSAutomator
 
-Un'applicazione scritta in C# che utilizza Selenium WebDriver per automatizzare la raccolta giornaliera dei punti su Microsoft Rewards. Progettata con supporto **multi-account** e **multithreading** per eseguire più sessioni contemporaneamente in totale indipendenza.
-
----
-
-## Funzionalità principali
-* **Automazione completa:** Raccoglie i punti completando le **task giornaliere** disponibili e gestisce le **ricerche su Bing** attraverso l'emulazione dedicata di **Microsoft Edge Mobile** e **Microsoft Edge Desktop** e per massimizzare i punti ottenibili.
-* **Supporto Multi-Account:** Gestione semplice di più account tramite file di configurazione esterno.
-* **Esecuzione Multithreading:** Elabora più account in parallelo sfruttando i thread configurabili dall'utente, riducendo drasticamente i tempi di attesa.
-* **Ritardi casuali (Human-like delays):** Intervalli di attesa randomizzati tra le ricerche per simulare il comportamento umano.
-* **Logging:** Output chiaro in console per monitorare lo stato e gli eventuali errori di ogni thread.
+A lightweight and fast application written in C# that uses Selenium WebDriver to automate daily point collection on Microsoft Rewards. Designed with multi-account and multithreading support to run multiple sessions simultaneously and independently.
 
 ---
 
-## Prerequisiti
+## Key Features
 
-* [.NET 8.0 SDK](https://dotnet.microsoft.com/download) (o versione successiva)
-* [Google Chrome](https://www.google.com/chrome/) installato
-* Driver WebDriver compatibile (gestito automaticamente da Selenium Manager nelle versioni recenti)
+* **Full Automation:** Completes available daily tasks and performs **Bing searches** to collect all daily points using Mobile Phone and Microsoft Edge emulation**.
+* **Multi-Account Support:** Easily manage multiple accounts through an external configuration file.
+* **Multithreaded Execution:** Processes multiple accounts in parallel using user-configurable threads, drastically reducing execution time.
+* **Headless Mode:** Option to run browser instances in the background without opening visible windows.
+* **Random Delays (Human-like delays):** Randomized wait intervals between searches to simulate human behavior.
+* **Logging:** Clear console output to monitor the status and any errors for each thread.
 
 ---
 
-## Installazione e configurazione
+## Prerequisites
 
-1. **Clona il repository:**
+* [.NET 8.0 SDK](https://dotnet.microsoft.com/download) (or later)
+* [Google Chrome](https://www.google.com/chrome/) or [Microsoft Edge](https://www.microsoft.com/edge) installed
+* Compatible WebDriver (automatically managed by Selenium Manager in recent versions)
+
+---
+
+## Installation & Configuration
+
+1. **Clone the repository:**
    ```bash
-   git clone https://github.com/tuo-username/microsoft-rewards-automator.git
+   git clone https://github.com/your-username/microsoft-rewards-automator.git
    cd microsoft-rewards-automator
    ```
 
-2. **Ripristina i pacchetti NuGet e compila:**
+2. **Restore NuGet packages and build:**
    ```bash
    dotnet restore
    dotnet build --configuration Release
    ```
 
-3. **Configura gli account:**
-   Crea o modifica il file `credentials.json` nella cartella principale:
+3. **Configure accounts:**
+   Create or edit the `appsettings.json` file in the root directory:
    ```json
    {
-         "mail": "password",
-         "mail2": "password2"
+     "MaxThreads": 3,
+     "Headless": true,
+     "MinDelayMs": 3000,
+     "MaxDelayMs": 7000,
+     "Accounts": [
+       {
+         "Email": "account1@outlook.com",
+         "Password": "password1"
+       },
+       {
+         "Email": "account2@outlook.com",
+         "Password": "password2"
+       }
+     ]
    }
    ```
 
 ---
 
-## Utilizzo
+## Usage
 
-Esegui il programma dalla riga di comando:
+Run the program from the command line:
 
 ```bash
 dotnet run --configuration Release
 ```
 
+The program will launch up to `MaxThreads` browser instances in parallel, processing the account queue until all tasks are completed.
+
 ---
 
 ## Disclaimer
 
-Questo progetto è stato sviluppato esclusivamente a **scopo didattico** per dimostrare l'utilizzo di Selenium WebDriver e della programmazione concorrente (multithreading) in C#. L'uso di bot o strumenti di automazione potrebbe violare i [Termini di Servizio di Microsoft](https://www.microsoft.com/it-it/servicesagreement/) e comportare la sospensione degli account. L'autore non si assume alcuna responsabilità per l'uso improprio del software.
+This project was developed strictly for **educational purposes** to demonstrate the use of Selenium WebDriver and concurrent programming (multithreading) in C#. The use of bots or automation tools may violate the [Microsoft Services Agreement](https://www.microsoft.com/en-us/servicesagreement/) and result in account suspension. The author assumes no responsibility for any misuse of this software.
 
 ---
 
-## Licenza
+## License
 
-Distribuito sotto licenza **MIT**. Vedi il file `LICENSE` per maggiori informazioni.
+Distributed under the **MIT** License. See the `LICENSE` file for more information.
