@@ -1,6 +1,6 @@
 # Microsoft Rewards Automator (C# & Selenium)
 
-Un'applicazione scritta in **C#** che utilizza **Selenium WebDriver** per automatizzare la raccolta giornaliera dei punti su Microsoft Rewards. Progettata con supporto **multi-account** e **multithreading** per eseguire più sessioni contemporaneamente in totale indipendenza.
+Un'applicazione scritta in C# che utilizza Selenium WebDriver per automatizzare la raccolta giornaliera dei punti su Microsoft Rewards. Progettata con supporto **multi-account** e **multithreading** per eseguire più sessioni contemporaneamente in totale indipendenza.
 
 ---
 
